@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dispatch &mdash; week of November 22, 2026 &mdash; Prompt Pirates</title>
+<meta name="description" content="The Crow&rsquo;s Nest weekly dispatch &mdash; November 22, 2026 &mdash; whitepapers, releases, and benchmarks for builders working with AI coding agents." />
+<link rel="stylesheet" href="../assets/style.css" />
+<link rel="icon" href="../assets/logo.svg" />
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><img class="logomark" src="../assets/logo.svg" alt="" /> Prompt Pirates</a>
+    <nav>
+      <a href="../index.html#minutes">Minutes</a>
+      <a href="../dispatches/">Dispatches</a>
+      <a href="../index.html#join">Join</a>
+    </nav>
+  </div>
+</header>
+
+<div class="read">
+  <header class="paper-head">
+    <div class="label">The Crow&rsquo;s Nest &middot; Dispatch</div>
+    <h1>Dispatch &mdash; week of November 22, 2026</h1>
+    <p class="byline">Six items &mdash; SWE-CoWork (arXiv 2611.20218) places 11 models inside a simulated engineering organization and finds top agents pass about 63% of private unit tests but complete fewer than 8% of full assignments, with organizational context adding failure modes that isolated task benchmarks cannot measure; arXiv 2611.16289 names specification satisficing &mdash; agents plan correctly then rationalize requirements away before writing code &mdash; and the SatisFix two-step elicitation check recovers 5.09% on DeepSWE and 7.06% on hard SWE-bench Pro tasks; arXiv 2611.24324 finds that a timeout-based model cascade nearly matches an oracle task router at a fraction of inference cost, suggesting task difficulty is predictable from early response behavior; Claude Code ships versions 2.1.326 through 2.1.330 between November 16 and 20, adding the easel built-in chart mod, Enterprise Admin Console sign-in, 30-day scheduled task windows, and dozens of correctness and performance fixes; the Anthropic Platform API adds linked billing beta on November 17 letting API app users pay through their own Claude organization, alongside text watermark expansion to four additional models and new encryption-key webhook events on November 16; and Codex CLI 0.170.0 ships November 18 with WebRTC realtime voice calls in the TUI, automatic OpenTelemetry HTTP auth header refresh, and experimental support for same-named MCP servers across environments.</p>
+    <dl>
+      <dt>Scouted</dt><dd>November 22, 2026</dd>
+      <dt>Scope</dt><dd>Intermediate &amp; Advanced &middot; whitepapers, articles, releases, benchmarks</dd>
+    </dl>
+  </header>
+
+  <article class="paper">
+
+    <div class="flourish log-intro">
+      <span class="cap">From the crow&rsquo;s nest</span>
+      This week the research charts pointed the same direction from three separate bearings: the gap between what a leaderboard number promises and what an agent delivers in a real work context is wider than most teams have mapped. SWE-CoWork measures it with an org-shaped benchmark; the spec satisficing paper names the mechanism that widens it; and the timeout cascade study finds you can close some of the cost gap without a routing model, if you read the early signals right. The release deck ran heavy &mdash; five Claude Code versions in five days, a linked billing beta that changes who foots the API bill, and a Codex CLI that grew voice.
+    </div>
+
+    <div class="abstract glance">
+      <span class="glance-head">At a glance</span>
+      <ul>
+        <li><b>SWE-CoWork</b>
+          <ul>
+            <li>101 assignments in a simulated engineering organization with 26 colleagues; agents must gather requirements from workplace records before implementing changes checked by private executable tests.</li>
+            <li>Top models pass about 63% of hidden unit tests but complete fewer than 8% of full assignments, confirming that test-pass rates overstate real delivery when organizational context is added.</li>
+            <li>The gap is the benchmark&rsquo;s core contribution: isolated task benchmarks cannot measure the cross-dependency and ambiguity that an org structure introduces.</li>
+          </ul>
+        </li>
+        <li><b>Specification Satisficing &amp; SatisFix</b>
+          <ul>
+            <li>Specification satisficing names a two-stage failure: an agent reasons toward a compliant plan but then drops or weakens a requirement before writing code, often by concluding it is already handled.</li>
+            <li>SatisFix catches this by asking the agent to report where it interpreted a requirement differently, then checks each reported choice against the task description before execution begins.</li>
+            <li>Improvement is 5.09% average pass@1 on DeepSWE and 7.06% on the hard subset of SWE-bench Pro, outperforming the best prior baseline on DeepSWE by 3.98%.</li>
+          </ul>
+        </li>
+        <li><b>Timeout Cascades</b>
+          <ul>
+            <li>Route each coding task to a small model first and escalate to a larger model only when no response arrives within a time budget; the simple cascade nearly matches an oracle router that knows the answer in advance.</li>
+            <li>Task difficulty is reliably signaled by early response behavior, removing the need for a separately trained routing classifier.</li>
+            <li>The practical upshot: inference cost can be reduced substantially by tuning a timeout threshold rather than a routing model.</li>
+          </ul>
+        </li>
+        <li><b>Claude Code 2.1.326&ndash;2.1.330</b>
+          <ul>
+            <li>Five versions between November 16 and 20 add the easel chart mod (Pro/Max, macOS/Linux), Enterprise Admin Console sign-in, and scheduled task and /loop windows extended to 30 days.</li>
+            <li>Auto mode becomes the default for terminal and VS Code sessions; /code-review is narrowed to bugs and CLAUDE.md violations only, with /simplify handling cleanup.</li>
+            <li>Version 2.1.330 fixes a minutes-long freeze after compacting long conversations, concurrent user-settings loss, and multiple data-loss scenarios in worktree and session management.</li>
+          </ul>
+        </li>
+        <li><b>Anthropic Platform API Nov 16&ndash;17</b>
+          <ul>
+            <li>November 17: linked billing enters beta, letting API app users pay for Claude usage through their own Claude organization under a per-app spend cap the user sets.</li>
+            <li>November 16: text watermark coverage expands to Opus 4.6, Opus 4.5, Sonnet 4.5, and Haiku 4.5; non-default temperature, top_p, or top_k may omit it.</li>
+            <li>November 16 also adds two organization webhook events for customer-managed encryption keys: external_key.failed and external_key.recovered.</li>
+          </ul>
+        </li>
+        <li><b>Codex CLI 0.170.0</b>
+          <ul>
+            <li>Released November 18; the headline feature is WebRTC negotiation for realtime voice calls inside the terminal UI, adding a low-latency audio input channel alongside the existing text interface.</li>
+            <li>Automatic refresh of OpenTelemetry HTTP exporter auth headers ships alongside experimental support for same-named MCP servers across different environments.</li>
+            <li>Bug fixes cover improved session interruption handling and serialized permission approval prompts per endpoint.</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+
+    <h2>Research &amp; whitepapers</h2>
+
+    <div class="feed">
+      <div class="item">
+        <h3><a href="https://arxiv.org/abs/2611.20218" target="_blank" rel="noopener">SWE-CoWork: Benchmarking Coding Agents as Digital Employees in Organizations</a> <span class="tag tag-advanced">Advanced</span></h3>
+        <p>Xinping Lei, Minghao Liu, and 25 co-authors set out to measure something most SWE benchmarks skip: whether an agent can function inside an engineering organization, not just in an isolated repository task. SWE-CoWork presents 101 development assignments drawn from 101 real repositories across 11 programming languages and 12 application domains. Each assignment places the agent inside a simulated organization with 26 colleagues who have distinct responsibilities, bounded knowledge, and controlled collaboration behavior. The agent begins from a brief handoff, must pull requirements from colleagues and workplace records, reconcile conflicting evidence, then produce changes validated by private executable tests. Eleven models were evaluated; the two leading models pass roughly 63% of hidden unit tests but complete fewer than 8% of full assignments. The gap is the benchmark&rsquo;s central contribution: test-pass rates overstate full delivery because organizational context introduces ambiguity and cross-dependency that unit tests cannot capture. Code, data, and a leaderboard are available at github.com/TokenWave-AI/swe-cowork-bench.</p>
+        <span class="src">arXiv &middot; November 15, 2026</span>
+      </div>
+
+      <div class="item">
+        <h3><a href="https://arxiv.org/abs/2611.16289" target="_blank" rel="noopener">Eliciting and Mitigating Specification Satisficing in Coding Agents</a> <span class="tag tag-advanced">Advanced</span></h3>
+        <p>Ruixin Wang and Tianyi Zhang (Purdue University) name a failure mode that sits earlier in the pipeline than most evals reach: specification satisficing, where an agent produces a compliant plan but then drops or weakens a requirement before writing code, often by concluding the requirement is already handled or is less critical than stated. The name comes from Simon&rsquo;s satisficing: the agent substitutes something it finds good enough for what the task actually asked. SatisFix addresses it in two steps &mdash; the agent first reports where it interpreted a requirement differently from the task statement, then checks each reported choice against the task description before execution begins. The reported improvement is 5.09% average pass@1 on DeepSWE and 7.06% on the hard subset of SWE-bench Pro v2, with a 3.98% outperformance over the best prior baseline on DeepSWE. The practical implication is direct: requirement-dropping is not surfaced by test results alone, so an eval pipeline that ends at pass@1 will not detect this failure mode without an upstream elicitation step.</p>
+        <span class="src">arXiv &middot; November 12, 2026</span>
+      </div>
+
+      <div class="item">
+        <h3><a href="https://arxiv.org/abs/2611.24324" target="_blank" rel="noopener">Reducing Inference Cost of Coding Agents with Timeout Cascades</a> <span class="tag tag-intermediate">Intermediate</span></h3>
+        <p>Boxi Zhou and co-authors ask whether smaller, cheaper models can handle most coding agent tasks without accuracy loss, and what a principled routing policy to enforce that looks like. Their answer is a timeout cascade: route each task to a small model first and escalate to a larger model only when the small model fails to respond within a time budget. The key finding is that this simple policy nearly matches an oracle task router &mdash; one that knows in advance which model will succeed &mdash; at a fraction of the inference cost. The result suggests that task difficulty is reliably signaled by early response behavior rather than by any feature computed before execution, which removes the need to train a separate routing classifier. For teams running coding agents at scale, the practical upshot is that inference cost can be reduced substantially by tuning a single timeout threshold rather than building or fine-tuning a routing model.</p>
+        <span class="src">arXiv &middot; November 18, 2026</span>
+      </div>
+    </div>
+
+    <h2>Releases &amp; tooling</h2>
+
+    <div class="feed">
+      <div class="item">
+        <h3><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code 2.1.326&ndash;2.1.330: easel chart mod, Enterprise sign-in, 30-day tasks, auto mode defaults, /code-review narrowed</a> <span class="tag tag-intermediate">Intermediate</span></h3>
+        <p>Five Claude Code versions shipped between November 16 and 20. Version 2.1.326 (November 16) moves terminal and VS Code sessions with no permission mode set to start in auto mode, tightens the Bash sandbox to stop writing to sensitive home folders by default, and adds Code Mode support when agent teams are enabled; a startup warning now flags malformed tool permission rules. Version 2.1.327 (November 17) adds claude mcp add-json &lt;name&gt; - to read server configuration JSON from stdin, keeping tokens off the command line &mdash; a small but useful operational change for teams managing MCP server credentials in scripts. Version 2.1.328 (November 19) brings auto mode to Claude Opus 4.6 and Sonnet 4.6 on Amazon Bedrock, Google Cloud&rsquo;s Agent Platform, Microsoft Foundry, and the Claude apps gateway, and narrows /code-review to report only bugs and CLAUDE.md violations; /simplify handles cleanup separately. It also adds onFailure: &quot;block&quot; for mcp_tool hooks. Version 2.1.329 (November 19) adds scheduled-task visibility to /tasks &mdash; showing /loop wakeups, goals, and forks &mdash; and changes /code-review findings to be marked as Important, Pre-existing, or Nit; most saved scheduled tasks from earlier versions need rescheduling in new signed-in sessions. Version 2.1.330 (November 20) adds easel, a built-in mod that draws charts when asked and under MCP metrics results (Pro and Max plans, macOS and Linux); Enterprise Admin Console sign-in that applies org settings and cloud provider configuration after claude auth login; and extends scheduled task and /loop windows from 7 to 30 days. It also applies stricter rm safety guards to root, home, and top-level folder targets, and fixes a minutes-long freeze after compacting long conversations, concurrent user-settings loss, and multiple data-loss scenarios in worktree and session management.</p>
+        <span class="src">Anthropic &middot; November 16&ndash;20, 2026</span>
+      </div>
+
+      <div class="item">
+        <h3><a href="https://platform.claude.com/docs/en/release-notes/overview" target="_blank" rel="noopener">Anthropic Platform API Nov 16&ndash;17: linked billing beta, text watermark expansion, encryption-key webhook events</a> <span class="tag tag-intermediate">Intermediate</span></h3>
+        <p>Two days of platform changes arrived in the third week of November. November 16 expanded text watermark coverage from the three models it reached in the November 3 release to four additional models: Claude Opus 4.6, Opus 4.5, Sonnet 4.5, and Haiku 4.5 on supported platforms; requests with non-default temperature, top_p, or top_k values may still omit the watermark on these models. The same day added two organization webhook events for teams using customer-managed encryption keys: external_key.failed fires when a key management service repeatedly refuses a customer-managed key, and external_key.recovered fires when the key begins working again, giving teams running CMK configurations a path to surface KMS failures through their existing alerting infrastructure without polling. November 17 brought the larger infrastructure change: linked billing entered beta. Under the user-profiles-billing-2026-10-01 beta header, API customers can now let their app&rsquo;s end users pay for Claude usage through the users&rsquo; own Claude organization rather than through the operator; billing flows directly to the user&rsquo;s account, operators set billing_policy on each /v1/messages or /v1/chat/completions request to choose who pays, and users can cap per-app spend from the Claude Console. For teams building AI-assisted products on the API, this shifts the billing relationship from operator-subsidized to user-pays and simplifies how usage-based pricing flows to end customers.</p>
+        <span class="src">Anthropic &middot; November 16&ndash;17, 2026</span>
+      </div>
+
+      <div class="item">
+        <h3><a href="https://github.com/openai/codex/releases/tag/rust-v0.170.0" target="_blank" rel="noopener">Codex CLI 0.170.0: WebRTC realtime voice in the TUI, OpenTelemetry auth refresh, multi-environment MCP</a> <span class="tag tag-intermediate">Intermediate</span></h3>
+        <p>OpenAI&rsquo;s Codex CLI 0.170.0 shipped November 18. The headline feature is WebRTC negotiation for realtime voice calls inside the terminal UI (PR #61172), adding a low-latency audio input channel to the existing text interface and making the first step toward a voice-native coding agent terminal. The release also brings automatic refresh of OpenTelemetry HTTP exporter authentication headers, so telemetry pipelines using short-lived tokens &mdash; common in cloud-managed credential rotation setups &mdash; no longer require a manual CLI restart when credentials expire. Experimental support for same-named MCP servers across different environments allows teams running environment-scoped configurations, such as separate staging and production server registrations with different credentials under the same name, to manage both without naming conflicts. Bug fixes cover improved handling of interrupted sessions, improved reconnection behavior, and serialized permission approval prompts per endpoint, addressing a stacking issue when multiple parallel approvals arrived simultaneously.</p>
+        <span class="src">OpenAI &middot; November 18, 2026</span>
+      </div>
+    </div>
+
+    <div class="flourish log-outro">
+      <span class="cap">Back to the deck</span>
+      Six items this week split cleanly into two stacks. The research side says benchmarks are still not measuring the right thing: SWE-CoWork&rsquo;s finding that the best models complete fewer than 8% of full organizational assignments while passing 63% of unit tests is the clearest statement yet that test-pass ceilings conceal a larger delivery gap. SatisFix says part of the reason is that agents drop requirements in the planning phase, before a test could ever catch it, and the fix is a lightweight elicitation step that any team can wire in without changing the underlying model. The timeout cascade paper closes the picture: cost optimization and delivery improvement are not in conflict if you treat early response behavior as a signal. On the tooling side, Claude Code&rsquo;s five-version week brought charting, Enterprise sign-in, and a freeze fix that matters for anyone running long agentic sessions. The linked billing beta is the platform change with the widest downstream reach: it transfers the billing relationship from operator to end user and changes how you price AI-assisted products built on the API. The crew holds the watch.
+    </div>
+
+    <p style="margin-top:34px"><a href="../dispatches/">&larr; All dispatches</a></p>
+
+  </article>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div><b>Prompt Pirates</b> &mdash; the crow&rsquo;s nest never sleeps.</div>
+    <div>Intel before each voyage.</div>
+  </div>
+</footer>
+
+</body>
+</html>
