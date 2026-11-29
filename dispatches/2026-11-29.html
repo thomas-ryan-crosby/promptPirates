@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dispatch &mdash; week of November 29, 2026 &mdash; Prompt Pirates</title>
+<meta name="description" content="The Crow&rsquo;s Nest weekly dispatch &mdash; November 29, 2026 &mdash; whitepapers, releases, and benchmarks for builders working with AI coding agents." />
+<link rel="stylesheet" href="../assets/style.css" />
+<link rel="icon" href="../assets/logo.svg" />
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><img class="logomark" src="../assets/logo.svg" alt="" /> Prompt Pirates</a>
+    <nav>
+      <a href="../index.html#minutes">Minutes</a>
+      <a href="../dispatches/">Dispatches</a>
+      <a href="../index.html#join">Join</a>
+    </nav>
+  </div>
+</header>
+
+<div class="read">
+  <header class="paper-head">
+    <div class="label">The Crow&rsquo;s Nest &middot; Dispatch</div>
+    <h1>Dispatch &mdash; week of November 29, 2026</h1>
+    <p class="byline">Six items &mdash; arXiv 2611.34813 (November 25) finds that coding agents writing render programs score over 0.22 higher than video models on VBVR-Pro-Bench, with Codex reaching 0.923 versus the strongest video model at 0.670; PRECEPT (arXiv 2611.33519, November 24) measures that agents reintroduce a patched vulnerability class 26.7% of the time in a new session and proposes an evolving-principles library that lifts secure working code from 81.9% to 97.1% on unseen SeCodePLT tasks; RAG in a Trenchcoat (arXiv 2611.22179, NeurIPS 2026) argues that a minimal RAG-based memory called BRIDGE matches complex agent memory on most benchmarks because those benchmarks only test recall, and beats the best baseline by 5.7&ndash;6.3 points on EverMemBench; Contexture (arXiv 2611.26980, November 20) improves agent-serving throughput by 20&ndash;73% under SLO via runtime KV eviction that combines tool-operation supersession with global cache-state visibility; Claude Code ships 2.1.331 (November 23) bringing Code Mode to Amazon Bedrock, Google Cloud&rsquo;s Agent Platform, Microsoft Foundry, and Claude Platform on AWS, then 2.1.332 (November 25) adding MCP server skills in beta and updating model aliases on third-party platforms; and the Anthropic Platform API&rsquo;s November 23 update launches Enterprise Frontier Safeguards in beta &mdash; zero-data-retention with encrypted Sealed Safety Data stored in the customer&rsquo;s own cloud bucket &mdash; alongside the Claude Opus 4.5 deprecation notice setting a January 22, 2027 retirement.</p>
+    <dl>
+      <dt>Scouted</dt><dd>November 29, 2026</dd>
+      <dt>Scope</dt><dd>Intermediate &amp; Advanced &middot; whitepapers, articles, releases, benchmarks</dd>
+    </dl>
+  </header>
+
+  <article class="paper">
+
+    <div class="flourish log-intro">
+      <span class="cap">From the crow&rsquo;s nest</span>
+      Three papers staked out territory this week that the community had been treating as settled. One moved visual reasoning from video generation into program synthesis; one measured the exact rate at which a session boundary erases a security fix; and a NeurIPS paper challenged the assumption that agent memory systems need to be complex. The release deck brought Code Mode to every major third-party platform, MCP server skills into beta, and enterprise zero-data-retention out of internal preview.
+    </div>
+
+    <div class="abstract glance">
+      <span class="glance-head">At a glance</span>
+      <ul>
+        <li><b>Solve Vision with Code</b>
+          <ul>
+            <li>Coding agents (Codex 0.923, Claude Code 0.894, Gemini CLI 0.893) beat the strongest video model (0.670) by more than 0.22 on VBVR-Pro-Bench by writing programs that render the answer video instead of generating pixels.</li>
+            <li>The benchmark&rsquo;s tasks are generated and rendered by code with flat colors and exact geometry, making programmatic solutions especially natural, but the evaluator is unchanged from the video-model setup.</li>
+            <li>Program synthesis is currently the more reliable route to visual reasoning for tasks whose answers can be computed from a first frame.</li>
+          </ul>
+        </li>
+        <li><b>PRECEPT</b>
+          <ul>
+            <li>Agents fixed a security flaw 85.7% of the time when shown the failing test, then reintroduced the same vulnerability class 26.7% of the time in a new session &mdash; nearly identical to the 27.5% rate for agents that had never seen the failure at all.</li>
+            <li>Persistent session context and published human-oriented secure coding guidelines did not close the gap; a principles library updated from the agent&rsquo;s own failures did.</li>
+            <li>PRECEPT lifted secure working code on unseen SeCodePLT task families from 81.9% (best unaided agent) to 97.1%, across 12 CWEs in Python.</li>
+          </ul>
+        </li>
+        <li><b>RAG in a Trenchcoat</b>
+          <ul>
+            <li>BRIDGE, a deliberately minimal RAG-based memory, reaches parity with complex agent memory systems on LongMemEval-S and BEAM, and outperforms the best baseline by 5.7&ndash;6.3 points on EverMemBench.</li>
+            <li>Standard benchmarks mostly measure recall, so they cannot distinguish memory architectures; adversarial probes show no architecture wins everywhere (LangMem leads rule application, BRIDGE leads pattern induction).</li>
+            <li>NeurIPS 2026 Main Track; BRIDGE omits a graph database, supersession layer, and agent-framework integration, running on a naive RAG core with hybrid BM25 and cosine retrieval.</li>
+          </ul>
+        </li>
+        <li><b>Contexture</b>
+          <ul>
+            <li>Combines origin-based context eviction, using tool-operation supersession to identify candidates from the execution trace, with global KV cache-state visibility to decide when to remove them.</li>
+            <li>Improves agent-serving throughput under SLO by 20&ndash;73% and reduces GPU energy per completed session by up to 11% across two models, two harnesses, and two benchmarks.</li>
+            <li>Harness- and model-agnostic design means teams running any coding agent at scale can apply it without touching the model or the harness.</li>
+          </ul>
+        </li>
+        <li><b>Claude Code 2.1.331&ndash;2.1.332</b>
+          <ul>
+            <li>2.1.331 (November 23) brings Code Mode to terminal sessions on Amazon Bedrock, Google Cloud&rsquo;s Agent Platform, Microsoft Foundry, and Claude Platform on AWS, plus an API connectivity section in <code>claude doctor</code>.</li>
+            <li>2.1.332 (November 25) ships skills from MCP servers in beta as <code>server:skill</code> in the <code>/</code> menu, with a <code>PreSkillShellCommand</code> hook; updates the <code>sonnet</code> alias to Sonnet 5.5 and retires Opus 4 and Opus 4.1 on Foundry.</li>
+            <li>188 combined fixes across both releases cover MCP tool-call hangs on malformed replies, compaction losses, named-pipe hangs, and session freeze scenarios.</li>
+          </ul>
+        </li>
+        <li><b>Anthropic Platform API Nov 23</b>
+          <ul>
+            <li>Enterprise Frontier Safeguards (beta) provides zero-data-retention for eligible organizations; encrypted Sealed Safety Data goes to a bucket in the customer&rsquo;s own cloud account.</li>
+            <li>Claude Opus 4.5 retires from the Claude API on January 22, 2027; Anthropic recommends migrating to Claude Opus 5.5 now.</li>
+            <li>New organization webhooks <code>external_storage.failed</code> and <code>external_storage.recovered</code> surface storage-bucket health changes without polling.</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+
+    <h2>Research &amp; whitepapers</h2>
+
+    <div class="feed">
+      <div class="item">
+        <h3><a href="https://arxiv.org/abs/2611.34813" target="_blank" rel="noopener">Solve Vision with Code: Coding Agents Are Stronger Visual Reasoners Than Video Models</a> <span class="tag tag-advanced">Advanced</span></h3>
+        <p>Dezhi Luo, Fengyuan Yu, and co-authors ask whether video generation models &mdash; which produce answer frames directly &mdash; are really the right tool for visual reasoning tasks, or whether a symbolic route is more reliable. They test both on VBVR-Pro-Bench, a benchmark whose tasks are generated and rendered by code with flat colors and deterministic evaluators. Rather than denoising pixels, a coding agent writes a program that renders the answer video; the benchmark&rsquo;s standard evaluator and input format stay unchanged. The gap is wider than 0.22 across the board: Codex scores 0.923, Claude Code 0.894, and Gemini CLI 0.893; the strongest video model, trained with reinforcement learning on the benchmark&rsquo;s task families, reaches only 0.670. Open-weight coding agents vary widely, but the strongest surpass all video models except the RL-trained VBVR-Pro-Wan2.2-I2V-A14B. The paper separates &ldquo;depictive&rdquo; programs that work from the image from &ldquo;propositional&rdquo; programs that hard-code values. The practical implication for teams building agents that handle visual inputs &mdash; UI automation, diagram analysis, visual QA &mdash; is that writing code to construct the answer often beats calling a generation model on tasks solvable from a first frame and prompt.</p>
+        <span class="src">arXiv &middot; November 25, 2026</span>
+      </div>
+
+      <div class="item">
+        <h3><a href="https://arxiv.org/abs/2611.33519" target="_blank" rel="noopener">PRECEPT: Security Self-Improvement of Coding Agents via Evolving Principles</a> <span class="tag tag-advanced">Advanced</span></h3>
+        <p>Keyan Guo, Rupam Patir, Haipeng Cai, and Hongxin Hu open with a motivating measurement: across 14 task chains on SeCodePLT covering 12 CWEs in Python, Codex, Claude Code, and Qwen Code fixed a security flaw 85.7% of the time when shown the failing test, then reintroduced the same vulnerability class 26.7% of the time in a new session &mdash; nearly identical to the 27.5% rate for agents that had never encountered it. Recording the repair in persistent session context did not close the gap, because notes remained tied to the specific task. Published human-oriented secure coding principles were too general to apply to the code at hand. PRECEPT addresses this with a library that begins from established secure coding guidance and is revised against the agent&rsquo;s own failures: each failure generates a principle restated for that specific class of code, which the library stores and surfaces on subsequent tasks. On unseen task families from SeCodePLT, the weakest PRECEPT agent produced secure, working code 97.1% of the time, against 81.9% for the strongest unaided agent. The finding is actionable: vulnerability recurrence is a session-boundary problem, not a model-capability problem, and a lightweight evolving-principles layer applied outside the model addresses it without fine-tuning.</p>
+        <span class="src">arXiv &middot; November 24, 2026</span>
+      </div>
+
+      <div class="item">
+        <h3><a href="https://arxiv.org/abs/2611.22179" target="_blank" rel="noopener">RAG in a Trenchcoat: When Minimal Memory Is Enough for Agentic Systems, and When It Isn&rsquo;t</a> <span class="tag tag-advanced">Advanced</span></h3>
+        <p>Jingyu Liu, Zongze Li, Zach Xu, Zhanhui Zhou, Tahseen Rabbani, Dawn Song, and Ce Zhang argue that BRIDGE &mdash; a deliberately minimal RAG-based memory combining per-block observation notes, hybrid BM25-and-cosine retrieval, and a two-tier chronological render on a naive RAG core &mdash; performs about as well as more complex agent memory systems on standard benchmarks, and better on some. On LongMemEval-S and BEAM, BRIDGE reaches parity with the prior state of the art within bootstrap confidence intervals. On EverMemBench it beats the best memory baseline by 5.7&ndash;6.3 points. The authors&rsquo; diagnosis: standard benchmarks mostly test recall, so they cannot distinguish memory architectures. When the team constructs adversarial probes across 20 scenarios, the picture changes: no architecture wins everywhere. Atomic fact extraction (LangMem) dominates rule application; BRIDGE&rsquo;s block-summary memory dominates pattern induction. BRIDGE omits a graph database, supersession layer, and agent-framework integration entirely. This is a NeurIPS 2026 Main Track paper. The practical implication: before investing in a complex memory architecture, run adversarial probes on your actual task distribution; a minimal system is usually the right starting point and often remains sufficient.</p>
+        <span class="src">arXiv &middot; NeurIPS 2026 Main Track</span>
+      </div>
+
+      <div class="item">
+        <h3><a href="https://arxiv.org/abs/2611.26980" target="_blank" rel="noopener">Contexture: Runtime Context Eviction for High-Throughput Agent Serving</a> <span class="tag tag-advanced">Advanced</span></h3>
+        <p>Colin Hong, Bryan Shan, Wei Siong Pang, Chengzhi Lu, Xu Guo, Nitin Shivaraman, Tao Luo, Esha Choukse, Kisson Lin, and Dmitrii Ustiugov target a bottleneck most agent-serving teams hit before they hit model capacity: shared KV cache fills up, and existing methods either lack global cache-state visibility (harness-side compaction) or lack tool-execution information (KV cache managers). Contexture combines origin-based eviction &mdash; using tool-operation supersession to identify removal candidates from the execution trace &mdash; with global cache-aware eviction that decides when to remove them based on live KV cache state. Both components are harness- and model-agnostic. Evaluated across two models, two harnesses, and two agent benchmarks under a service-level objective, Contexture improves throughput by 20&ndash;73% over the best of no eviction, harness compaction, AgentDiet, and Continuum, and by 7&ndash;63% over observation masking in five of eight configurations, while reducing GPU energy per completed session by up to 11%. For teams running coding agents at scale, the architecture offers a clear path to substantially higher throughput by reclaiming KV capacity at runtime rather than by pre-emptively summarizing context before it fills.</p>
+        <span class="src">arXiv &middot; November 20, 2026</span>
+      </div>
+    </div>
+
+    <h2>Releases &amp; tooling</h2>
+
+    <div class="feed">
+      <div class="item">
+        <h3><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code 2.1.331&ndash;2.1.332: Code Mode on third-party platforms, MCP server skills in beta, model alias updates</a> <span class="tag tag-intermediate">Intermediate</span></h3>
+        <p>Two Claude Code versions shipped in three days. Version 2.1.331 (November 23) brings Code Mode &mdash; in which Claude writes JavaScript to call its tools &mdash; to terminal sessions on Amazon Bedrock, Google Cloud&rsquo;s Agent Platform, Microsoft Foundry, and Claude Platform on AWS; also adds an API connectivity section to <code>claude doctor</code>, a <code>CLAUDE_CODE_DISABLE_RESPONSE_COMPRESSION</code> environment variable for proxies that cut off compressed responses, and <code>gen_ai.*</code> attributes on <code>claude_code.llm_request</code> trace spans. It fixes MCP tool-call hangs of up to 30 minutes on malformed server replies, compaction loss of summary content when XML tags are quoted, and a session resume issue in Code Mode when the permission mode changes. Version 2.1.332 (November 25) ships skills from MCP servers in beta: servers can ship reusable skills that appear as <code>server:skill</code> in the <code>/</code> menu, with a new <code>PreSkillShellCommand</code> hook that can refuse a skill&rsquo;s inline shell commands as it loads. It updates model aliases on third-party platforms &mdash; the <code>sonnet</code> alias on Google Cloud&rsquo;s Agent Platform and Microsoft Foundry now points to Sonnet 5.5, Foundry&rsquo;s <code>opus</code> alias to Opus 5.5, and Opus 4 and Opus 4.1 are retired on Foundry. The 93 fixes in 2.1.332 include named-pipe hangs in Read and <code>@</code>-mentions, session freezes from hooks printing endless output or long <code>@</code> strings, and remote control reporting a session as running while a dialog is open. Teams running Code Mode on Bedrock, Foundry, or Agent Platform should verify their model alias configurations against the new defaults.</p>
+        <span class="src">Anthropic &middot; November 23&ndash;25, 2026</span>
+      </div>
+
+      <div class="item">
+        <h3><a href="https://platform.claude.com/docs/en/release-notes/overview" target="_blank" rel="noopener">Anthropic Platform API Nov 23: Enterprise Frontier Safeguards (beta), Opus 4.5 deprecation, storage webhooks</a> <span class="tag tag-intermediate">Intermediate</span></h3>
+        <p>The November 23 platform update brought three items practitioners should track. Enterprise Frontier Safeguards launched in beta on Claude Platform, Claude Platform on AWS, and Claude Models on Google Cloud (Anthropic managed): EFS provides Zero Data Retention for eligible organizations using Claude&rsquo;s most capable models, with Anthropic retaining no prompts or responses. Encrypted copies &mdash; called Sealed Safety Data &mdash; go to a bucket in the customer&rsquo;s own cloud account; a workspace on Anthropic-managed storage is not on EFS. This fills the last significant data-residency gap for heavily-regulated enterprise teams using frontier models. Claude Opus 4.5 (<code>claude-opus-4-5-20251101</code> and the unversioned alias) will retire from the Claude API on January 22, 2027; teams using Opus 4.5 in production have about eight weeks to migrate; the recommended target is Claude Opus 5.5. The update also adds two organization webhook events for teams using customer-owned storage buckets: <code>external_storage.failed</code> fires when a bucket fails the daily check, and <code>external_storage.recovered</code> fires when it passes again, providing a path to surface storage-health changes through existing alerting infrastructure without polling. Analytics count fixes for Enterprise Analytics &mdash; covering web searches from November 17 and connector usage from November 19 &mdash; were also included, and can raise counts in data already pulled.</p>
+        <span class="src">Anthropic &middot; November 23, 2026</span>
+      </div>
+    </div>
+
+    <div class="flourish log-outro">
+      <span class="cap">Back to the deck</span>
+      Six items this week, four research and two releases. The research side drew three connected lines: agents have crossed into visual reasoning tasks built for generation models by writing code instead of pixels; security guarantees that survive a session do not survive a new one, and a principles library updated from the agent&rsquo;s own failures is what closes the gap; and the memory architectures the community has been debating are likely indistinguishable on the evaluations being used &mdash; adversarial probes tell a different story. Contexture makes the systems case that the bottleneck in production agent serving is KV capacity, not model calls, and that runtime eviction with tool-execution awareness recovers it without touching the model or the harness. On the release side, two Claude Code versions in three days moved Code Mode to every major third-party platform and introduced MCP server skills &mdash; a primitive that lets servers ship reusable agent behaviors without changing the host. Enterprise Frontier Safeguards closing its beta gap means the last holdout enterprise teams can now run frontier models without retaining customer data on Anthropic infrastructure. The crew holds the watch.
+    </div>
+
+    <p style="margin-top:34px"><a href="../dispatches/">&larr; All dispatches</a></p>
+
+  </article>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div><b>Prompt Pirates</b> &mdash; the crow&rsquo;s nest never sleeps.</div>
+    <div>Intel before each voyage.</div>
+  </div>
+</footer>
+
+</body>
+</html>
