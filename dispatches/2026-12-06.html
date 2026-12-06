@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dispatch &mdash; week of December 6, 2026 &mdash; Prompt Pirates</title>
+<meta name="description" content="The Crow&rsquo;s Nest weekly dispatch &mdash; December 6, 2026 &mdash; whitepapers, releases, and benchmarks for builders working with AI coding agents." />
+<link rel="stylesheet" href="../assets/style.css" />
+<link rel="icon" href="../assets/logo.svg" />
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><img class="logomark" src="../assets/logo.svg" alt="" /> Prompt Pirates</a>
+    <nav>
+      <a href="../index.html#minutes">Minutes</a>
+      <a href="../dispatches/">Dispatches</a>
+      <a href="../index.html#join">Join</a>
+    </nav>
+  </div>
+</header>
+
+<div class="read">
+  <header class="paper-head">
+    <div class="label">The Crow&rsquo;s Nest &middot; Dispatch</div>
+    <h1>Dispatch &mdash; week of December 6, 2026</h1>
+    <p class="byline">Six items &mdash; arXiv 2612.04613 (December 2) finds that AI coding agents over-engineer fixes by roughly 40% measured against human reference patches on SWE-bench Verified, and that a three-sentence system-prompt addition banning unrequested additions cuts that gap without meaningfully changing resolution across 14 models from 7 providers; TURF (arXiv 2612.04571, December 2) introduces a training-free method that ranks the failure risk of tool-interacting agent outputs by fusing execution-outcome spread with semantic answer disagreement across repeated rollouts, outperforming 15 baselines on 6,854 task records across four environments; ShellBench (arXiv 2611.32946, revised December 3) benchmarks 12&ndash;18 models across five agent harnesses on 100 everyday tasks grounded in 10 million real personal-assistant requests, finding model choice matters more than harness but that the top three models differ by just 1.1 percentage points; Anthropic co-founder Jared Kaplan argues on December 4 that pretraining loss is a useful but flawed sole gate for AI pacing because large-scale RL lifts capability without raising loss, loss can be gamed, and capping pretraining would shift effort toward the branch of development he considers more dangerous; Claude Code ships four versions in four days (2.1.334&ndash;2.1.337, December 1&ndash;4) bringing remote MCP server registration via <code>claude mcp add --web</code>, an Interrupt hook event, <code>/plugin install</code> from a git address, and &ldquo;Run in background&rdquo; for skills, among 476 combined bug fixes; and the Anthropic Platform adds Claude Managed Agents on Amazon Bedrock in beta, a Terraform provider for managing Claude resources as code, and file-check gates for Inference hooks in beta.</p>
+    <dl>
+      <dt>Scouted</dt><dd>December 6, 2026</dd>
+      <dt>Scope</dt><dd>Intermediate &amp; Advanced &middot; whitepapers, articles, releases, benchmarks</dd>
+    </dl>
+  </header>
+
+  <article class="paper">
+
+    <div class="flourish log-intro">
+      <span class="cap">From the crow&rsquo;s nest</span>
+      Two December papers landed on opposite sides of the agent quality problem: one measuring how much code agents write that no one asked for, and one measuring how uncertain an agent should be about whether its tool calls actually worked. The benchmarks front got a surprise this week too &mdash; for everyday tasks, the choice of harness turns out to matter less than the common wisdom would have it. And on the platform side, four Claude Code releases in four days moved remote MCP server registration, plugin installs from git, and skills-in-background from aspirational to default.
+    </div>
+
+    <div class="abstract glance">
+      <span class="glance-head">At a glance</span>
+      <ul>
+        <li><b>Don&rsquo;t Over-Engineer It</b>
+          <ul>
+            <li>AI coding agents produce patches roughly 40% larger than human reference fixes on SWE-bench Verified, measured by the paper&rsquo;s Over-Engineering Score (OES) across 6,790 agent-task pairs from 14 public agents.</li>
+            <li>A three-sentence system-prompt addition &mdash; ask for a minimal change, ban unrequested tests, docs, type annotations, error handling, and refactoring &mdash; closes most of that gap without meaningfully changing resolution on any model.</li>
+            <li>The explicit ban on specific additions does the work; the word &ldquo;minimal&rdquo; alone has smaller effect, and input tokens per task drop by up to 42% for 13 of 14 models.</li>
+          </ul>
+        </li>
+        <li><b>TURF</b>
+          <ul>
+            <li>TURF is a training-free uncertainty quantification method for tool-interacting LLM agents that fuses two signals: the spread of observable execution outcomes across repeated rollouts, and semantic disagreement among the final answers.</li>
+            <li>It outperforms 15 baselines on 6,854 matched task-setting records across four tool-use environments and three LLM backbones, with TURF-Adaptive using a Bayesian stopping rule to exit early when runs converge.</li>
+            <li>Knowing when an agent&rsquo;s result is likely wrong &mdash; without fine-tuning &mdash; is directly useful for routing uncertain tasks to human review or retry loops in production systems.</li>
+          </ul>
+        </li>
+        <li><b>ShellBench</b>
+          <ul>
+            <li>A benchmark of 100 everyday personal-assistant tasks grounded in more than 10 million real user requests, evaluated across 12&ndash;18 models and 5 harnesses at 3 reasoning levels for over 53,000 rollouts, graded on both correctness and safety.</li>
+            <li>Model choice drives performance differences more than harness choice, but the three leading models are within 1.1 percentage points of each other, suggesting diminishing returns from model upgrades alone on this task class.</li>
+            <li>Developed with Hugging Face, Red Hat, and UC Berkeley; the December 3 revision updates the model roster and harness comparisons from v1.</li>
+          </ul>
+        </li>
+        <li><b>Measuring model capabilities for pacing</b>
+          <ul>
+            <li>Jared Kaplan responds to a proposal to use pretraining loss as a gate for AI development pacing: loss is informative and doesn&rsquo;t saturate the way benchmarks do, but misses RL &mdash; GPT-4.5 had lower loss than o3 yet lower capability.</li>
+            <li>Capping pretraining would shift effort toward RL, which Kaplan considers the riskier branch; most 2026 Claude models used under 1e26 FLOPs of training compute, so a compute ceiling already misses the story.</li>
+            <li>His alternative: track post-training capability (ECI), models&rsquo; ability to evade monitors, and the degree to which AI accelerates AI research while humans remain in the loop.</li>
+          </ul>
+        </li>
+        <li><b>Claude Code 2.1.334&ndash;2.1.337</b>
+          <ul>
+            <li>Four releases in four days: 2.1.334 adds folder-level REVIEW.md for <code>/code-review</code> and raises auto-compact&rsquo;s default window to near 400K on current 1M-token models; 2.1.335 ships <code>claude mcp add --web</code> to register any remote MCP server as a claude.ai connector plus an Interrupt hook event.</li>
+            <li>2.1.336 brings hooks and status-line support for Enterprise Admin Console organizations and auto mode reviewing more Bash and PowerShell commands; 2.1.337 ships <code>/plugin install &lt;git address&gt;</code> and &ldquo;Run in background&rdquo; for skills in Desktop, cloud, and Remote Control sessions.</li>
+            <li>The four releases carry a combined 476 bug fixes, among them a freeze on long diffs with syntax highlighting off, MCP server tool-appearance delays of up to 25 seconds, and background session false &ldquo;not responding&rdquo; alerts.</li>
+          </ul>
+        </li>
+        <li><b>Claude Platform Dec 1&ndash;4</b>
+          <ul>
+            <li>Claude Managed Agents launched in beta on Amazon Bedrock (December 1): AWS operates the service, bills usage, and IAM controls access, adding a fully managed agent-hosting path without Anthropic-managed infrastructure.</li>
+            <li>The Terraform provider (December 3) is now in beta via the Terraform Registry (<code>anthropics/anthropic</code>), covering organization resources, Managed Agents, environments, vaults, and skills as code.</li>
+            <li>File checks for Inference hooks (December 4) let Enterprise organizations instruct their AI security server to allow or deny claude.ai file uploads before they are stored, in beta.</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+
+    <h2>Research &amp; whitepapers</h2>
+
+    <div class="feed">
+      <div class="item">
+        <h3><a href="https://arxiv.org/abs/2612.04613" target="_blank" rel="noopener">Don&rsquo;t Over-Engineer It: AI Coding Agents Write Too Much Code, and a Short Prompt Reduces It</a> <span class="tag tag-advanced">Advanced</span></h3>
+        <p>Jay Desai, Fanyou Wu, and Srinivasan H. Sengamedu (AAAI-27 Workshop on Agentic Software Engineering) define an Over-Engineering Score (OES) that compares an agent&rsquo;s patch size to the corresponding human reference fix and analyze 6,790 agent-task pairs from 14 public agents on SWE-bench Verified. Agents over-engineer by roughly 40% on average, adding unrequested tests, documentation, type annotations, error handling, and refactoring. The fix is a three-sentence system-prompt addition that asks for the minimal change and explicitly bans each class of unrequested addition; mean OES drops by about 40%, resolution is unchanged in aggregate, and input tokens per task fall by up to 42% for 13 of 14 models. An ablation confirms that the explicit ban &mdash; not the word &ldquo;minimal&rdquo; alone &mdash; does most of the work. For teams running agents in CI or on cost-sensitive workloads, the finding is immediately actionable: a short system-prompt change reduces token spend and patch noise without trading away solve rate.</p>
+        <span class="src">arXiv &middot; December 2, 2026</span>
+      </div>
+
+      <div class="item">
+        <h3><a href="https://arxiv.org/abs/2612.04571" target="_blank" rel="noopener">TURF: Outcome-Grounded Uncertainty Quantification for Tool-Interacting LLM Agents</a> <span class="tag tag-advanced">Advanced</span></h3>
+        <p>Tianhao Wang, Yuzhe Ou, and Feng Chen address a gap in production agent deployments: existing uncertainty quantification (UQ) methods are designed for single-turn text generation and do not account for the multi-step, tool-interacting nature of agent execution. TURF (Trajectory Uncertainty via Risk Fusion) is training-free; it runs the same task through repeated rollouts and fuses two signals &mdash; the spread of observable execution outcomes (which tool calls succeeded, which failed, what was returned) and the semantic disagreement among the final answers or execution summaries. TURF-Fixed uses a fixed number of executions; TURF-Adaptive applies a Bayesian stopping rule that exits early once subsequent runs agree with the first, reducing tool calls and tokens on easy tasks. Evaluated across 6,854 matched task-setting records, four tool-use environments, three LLM backbones, and three seeds, TURF outperforms 15 UQ baselines. For teams building production agent systems, reliable failure-risk scores enable routing uncertain results to human review or retry loops rather than surfacing them as confident answers.</p>
+        <span class="src">arXiv &middot; December 2, 2026</span>
+      </div>
+    </div>
+
+    <h2>Articles &amp; deep reads</h2>
+
+    <div class="feed">
+      <div class="item">
+        <h3><a href="https://www.anthropic.com/research/measuring-capabilities-pacing-frontier" target="_blank" rel="noopener">Measuring model capabilities for pacing the frontier</a> <span class="tag tag-advanced">Advanced</span></h3>
+        <p>Anthropic co-founder and Chief Science Officer Jared Kaplan responds to OpenAI Chief Scientist Jakub Pachocki&rsquo;s proposal that labs use pretraining loss to pace AI development, sharing Anthropic&rsquo;s own loss curve in the process. Kaplan accepts the core argument &mdash; loss summarizes a wide range of abilities in one number, doesn&rsquo;t saturate the way task benchmarks do, and may detect capabilities no one is testing for yet &mdash; but argues loss is a flawed sole gate for three reasons. First, large-scale RL lifts capability without raising loss: GPT-4.5 had lower loss than o3 but a lower capability score, so a loss limit would have blocked the weaker model first. Second, training schedules and data formatting can make loss look worse without weakening the final model, giving a lower bound on capability rather than an upper bound. Third, capping pretraining would shift effort toward RL, which Kaplan considers more dangerous because stronger pretrained models tend to align better under the same RL process. His alternative: track multiple metrics in concert &mdash; post-training capability (Anthropic&rsquo;s ECI index), models&rsquo; ability to evade monitors, and the degree to which AI accelerates AI research while humans remain in the loop. He also notes that most 2026 Claude models used under 1e26 FLOPs, so a compute ceiling already misses the story of this generation.</p>
+        <span class="src">Anthropic &middot; December 4, 2026</span>
+      </div>
+    </div>
+
+    <h2>Releases &amp; tooling</h2>
+
+    <div class="feed">
+      <div class="item">
+        <h3><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code 2.1.334&ndash;2.1.337: remote MCP connectors, Interrupt hook, /plugin install from git, skills in background</a> <span class="tag tag-intermediate">Intermediate</span></h3>
+        <p>Four Claude Code versions shipped in four days. Version 2.1.334 (December 1) adds a search box in <code>/model</code> when the list exceeds 25 models, folder-level REVIEW.md support for <code>/code-review</code>, and raises auto-compact&rsquo;s default window to near 400K on current 1M-token models; it carries 201 bug fixes including requests failing with thinking turned off on models that don&rsquo;t accept that setting. Version 2.1.335 (December 3) ships <code>claude mcp add --web</code> to register any remote MCP server as a claude.ai connector without leaving the terminal, adds tab completion for <code>/model</code>, <code>/effort</code>, <code>/mcp</code>, and several other commands, introduces the Interrupt hook event, and adds <code>/access</code> to view verification programs on a claude.ai account; 76 bug fixes include the mobile app model button not updating after <code>/model</code> in a cloud session. Version 2.1.336 (December 3) brings hooks and a status line for settings applied from Enterprise Admin Console organizations, identity provider sign-in for an Amazon Bedrock proxy, auto mode reviewing more Bash and PowerShell commands, and a 30-second silence timeout for WebFetch; 114 fixes include a freeze on thousands-of-lines edits and MCP server tool-appearance delays up to 25 seconds. Version 2.1.337 (December 4) ships <code>/plugin install &lt;git address&gt;</code> accepting <code>git@</code>, <code>https://</code>, or <code>owner/repo</code> format directly in the terminal, picture cards for mods, and &ldquo;Run in background&rdquo; for skills in Desktop, cloud, and Remote Control sessions; most conversation warnings and errors now start with a <code>::</code> mark, and <code>-p</code>/<code>SDK</code> runs exit with <code>is_error: true</code> and exit code 1 when auto mode cannot check an action.</p>
+        <span class="src">Anthropic &middot; December 1&ndash;4, 2026</span>
+      </div>
+
+      <div class="item">
+        <h3><a href="https://platform.claude.com/docs/en/release-notes/overview" target="_blank" rel="noopener">Claude Platform Dec 1&ndash;4: Managed Agents on Bedrock, Terraform provider, Inference hook file checks</a> <span class="tag tag-intermediate">Intermediate</span></h3>
+        <p>Three platform updates shipped in four days. Claude Managed Agents launched in beta on Amazon Bedrock (December 1): AWS operates the service, handles billing, and AWS IAM controls access &mdash; a fully managed agent-hosting path that keeps the workload inside the AWS account without requiring Anthropic-managed infrastructure. The Terraform provider (December 3) is in beta on the Terraform Registry with source address <code>anthropics/anthropic</code>; it covers organization resources (workspaces, service accounts, Workload Identity Federation issuers and federation rules) and Claude Managed Agents resources (agents, environments, vaults, and skills), with the available resource set depending on the cloud platform. File checks for Inference hooks (December 4) are in beta for Enterprise organizations: an AI security server can now be configured to allow or deny specific files that members upload on claude.ai before those files are stored, adding a pre-storage access-control gate to the Inference hooks pipeline. Teams running production workloads on Bedrock should evaluate the Managed Agents path for the reduced operational overhead; teams managing Claude resources at scale should audit whether the Terraform provider covers their resource set before moving configuration to code.</p>
+        <span class="src">Anthropic &middot; December 1&ndash;4, 2026</span>
+      </div>
+    </div>
+
+    <h2>Benchmarks &amp; evals</h2>
+
+    <div class="feed">
+      <div class="item">
+        <h3><a href="https://arxiv.org/abs/2611.32946" target="_blank" rel="noopener">ShellBench: What Matters More for AI Agents, Models, or Harness for Everyday Tasks</a> <span class="tag tag-advanced">Advanced</span></h3>
+        <p>Taylor Agarwal, Zhentong Fan, and collaborators from the OpenClaw Foundation, Parsewave, Hugging Face, Red Hat, and UC Berkeley build ShellBench from patterns in more than 10 million real personal-assistant requests, arriving at 100 tasks graded on both correctness and safety &mdash; a task passes only if it clears every required check on both dimensions. The benchmark evaluates 12 to 18 models across 5 agent harnesses at 3 reasoning levels, totaling over 53,000 rollouts. The headline result challenges a common practitioner assumption: model choice drives performance differences more than harness choice. The practical effect is smaller than it sounds, however &mdash; the three leading models differ by only 1.1 percentage points, suggesting diminishing returns from model upgrades on this task class. The December 3 revision expands the model roster and updates the harness comparisons from the November 24 initial submission. For teams choosing or building harnesses, the benchmark provides the first systematic, safety-graded comparison across five harnesses on tasks grounded in real usage rather than curated problem sets.</p>
+        <span class="src">arXiv &middot; November 24, revised December 3, 2026</span>
+      </div>
+    </div>
+
+    <div class="flourish log-outro">
+      <span class="cap">Back to the deck</span>
+      Six items this week, two research, one article, two releases, and one benchmark. The research pair pointed in complementary directions: one showed that agents write too much and need to be told not to, while the other gave practitioners a principled way to know when to trust what an agent returned. ShellBench landed a useful corrective on the harness debate &mdash; model choice still leads, but the gap at the top is narrow enough to matter less than teams often assume. Kaplan&rsquo;s piece on loss and pacing was notable less for the technical argument, solid as it is, than for the rare moment of Anthropic&rsquo;s leadership publishing pretraining loss numbers and arguing openly against a governance proposal from a competitor. The release front confirmed that Claude Code&rsquo;s MCP story is moving fast: remote connectors, Interrupt hooks, and plugin-from-git in a single week. The crew holds the watch.
+    </div>
+
+    <p style="margin-top:34px"><a href="../dispatches/">&larr; All dispatches</a></p>
+
+  </article>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div><b>Prompt Pirates</b> &mdash; the crow&rsquo;s nest never sleeps.</div>
+    <div>Intel before each voyage.</div>
+  </div>
+</footer>
+
+</body>
+</html>
