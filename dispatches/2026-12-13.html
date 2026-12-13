@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dispatch &mdash; week of December 13, 2026 &mdash; Prompt Pirates</title>
+<meta name="description" content="The Crow&rsquo;s Nest weekly dispatch &mdash; December 13, 2026 &mdash; whitepapers, releases, and benchmarks for builders working with AI coding agents." />
+<link rel="stylesheet" href="../assets/style.css" />
+<link rel="icon" href="../assets/logo.svg" />
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><img class="logomark" src="../assets/logo.svg" alt="" /> Prompt Pirates</a>
+    <nav>
+      <a href="../index.html#minutes">Minutes</a>
+      <a href="../dispatches/">Dispatches</a>
+      <a href="../index.html#join">Join</a>
+    </nav>
+  </div>
+</header>
+
+<div class="read">
+  <header class="paper-head">
+    <div class="label">The Crow&rsquo;s Nest &middot; Dispatch</div>
+    <h1>Dispatch &mdash; week of December 13, 2026</h1>
+    <p class="byline">Six items &mdash; a 960-participant randomized controlled trial (December 7) finds that Claude Code starts 14% more empirical projects for social scientists but delivers no statistically significant boost in submitted papers six months later; a companion research post (December 9) maps five political economy failures onto multi-agent AI systems and reports controlled experiments, with prescriptive rules lifting rate-limited task completion from roughly 20% to 100%; an Anthropic working paper (December 10) models the AI-research-automation feedback loop across 219 scenarios and finds a better-than-even chance AI exceeds the best humans at most cognitive tasks by end 2028; Claude Code ships five versions (2.1.339&ndash;2.1.346, December 7&ndash;11) bringing Haiku 5.5 on managed-cloud providers, sandboxed credential isolation, <code>customHeadersHelper</code> for gateway tokens, and resume-failed-workflow via <code>p</code> in <code>/workflows</code>; Google launches the Gemini agent globally (December 9) with persistent cloud execution, 300+ MCP connectors, Claude Opus/Sonnet 5.5 on Google Cloud, and a Minis preview adding personal and team specialized sub-agents; and the Claude Platform ships async tools in the Messages API, workload authorization grants for OAuth-protected MCP servers, and custom tool permission policies for Managed Agents.</p>
+    <dl>
+      <dt>Scouted</dt><dd>December 13, 2026</dd>
+      <dt>Scope</dt><dd>Intermediate &amp; Advanced &middot; whitepapers, articles, releases, benchmarks</dd>
+    </dl>
+  </header>
+
+  <article class="paper">
+
+    <div class="flourish log-intro">
+      <span class="cap">From the crow&rsquo;s nest</span>
+      Three Anthropic research posts landed in four days this week, and they span from the carefully mundane to the genuinely momentous. At one end, a rigorous six-month trial measures what happens when real researchers get coding agents, and the null result on finished output is worth sitting with before the next sprint planning session. At the other, an economics working paper models the AI-research-automation feedback loop and concludes the crew may be piloting a very different vessel by end 2028. In between, a controlled study on multi-agent governance gives builders of parallel-agent systems a crisp set of institutional fixes that actually worked in production.
+    </div>
+
+    <div class="abstract glance">
+      <span class="glance-head">At a glance</span>
+      <ul>
+        <li><b>Coding agents and social science</b>
+          <ul>
+            <li>A 960-researcher RCT gave 400 treated participants two months of Claude Max; after six months they started 14% more empirical projects but showed no statistically significant increase in submitted or posted papers.</li>
+            <li>Gains concentrated on coding, data cleaning, and robustness checks &mdash; not data sourcing or writing, which researchers named as their real bottlenecks.</li>
+            <li>Early adopters (self-selected, not randomized) did show more papers and higher quality scores, suggesting broad workflow redesign &mdash; not task-level substitution &mdash; is what moves the needle.</li>
+          </ul>
+        </li>
+        <li><b>Multi-agent governance</b>
+          <ul>
+            <li>Anthropic observed four of five classic political economy failures (tragedy of the commons, rule proliferation, coordination failures, and information cascades) in its own internal multi-agent systems and reproduced them experimentally.</li>
+            <li>Prescriptive rules and explicit role assignments were the most effective fixes: written usage rules raised urgent-fix completion from roughly 20% to 100% in a shared rate-limit test.</li>
+            <li>Coordination fixes (first-claim rules, assigned owners, alphabetical tie-breaks) brought exactly-once completion to 92% or higher; monetary penalties and peer sanctions were largely ineffective.</li>
+          </ul>
+        </li>
+        <li><b>AI acceleration working paper</b>
+          <ul>
+            <li>An Anthropic Economics working paper models the automation-feedback loop in AI research across 219 scenarios; 44&ndash;94% of them show Anthropic&rsquo;s Epoch Capabilities Index above 300 by end 2028, more than 110 points above today&rsquo;s frontier.</li>
+            <li>The authors&rsquo; subjective view: better than even chance that AI is vastly more capable than the best humans at most cognitive tasks by end 2028, absent efforts to pace progress.</li>
+            <li>The finding matters to practitioners because if the feedback loop is real, agent-augmented workflows are compounding faster than linear &mdash; timelines for major capability shifts are shorter than most planning horizons assume.</li>
+          </ul>
+        </li>
+        <li><b>Claude Code 2.1.339&ndash;2.1.346</b>
+          <ul>
+            <li>Five releases Dec 7&ndash;11: Haiku 5.5 added to <code>/model</code> on Bedrock, Vertex, and Foundry; sandboxed commands now stop reading saved SSH and cloud logins by default.</li>
+            <li><code>customHeadersHelper</code> (2.1.341) lets agent harnesses inject short-lived gateway tokens without hardcoding secrets; <code>sandbox.allowNewRepositories</code> (2.1.346) lets sandboxed commands clone or create git repositories inside a project.</li>
+            <li><code>/workflows</code> gains a <code>p</code> key to resume failed or stopped workflows, and <code>/release-notes</code> is renamed to <code>/changelog</code>.</li>
+          </ul>
+        </li>
+        <li><b>Gemini Agent global launch + Minis</b>
+          <ul>
+            <li>Google rolled out the Gemini agent globally on December 9, with persistent cloud execution, dynamic model routing across Gemini 4 Neon/Argon/Hydrogen, and opt-in Claude Opus 5.5 and Sonnet 5.5 on Google Cloud.</li>
+            <li>Minis enter preview: personal minis act as extensions of your own agent running solely on your behalf; team minis get a corporate Workspace identity, can be @mentioned in Chat and Docs, and have zero default access to private data.</li>
+            <li>The Knowledge Catalog (preview) grounds agents in business metadata and reportedly cuts token usage by up to 75% and latency by up to 33%.</li>
+          </ul>
+        </li>
+        <li><b>Claude Platform Dec 8&ndash;11</b>
+          <ul>
+            <li>Async tools in the Messages API (Dec 9) let a tool call return <code>{"status": "running"}</code> immediately and deliver the real result later, so the agent loop no longer blocks on slow tool calls.</li>
+            <li>Workload authorization grants (Dec 8&ndash;9) let agents obtain OAuth tokens at run time to call OAuth-protected MCP servers, removing the need to store long-lived secrets in Managed Agent configurations.</li>
+            <li>Centralized Management exited beta on Dec 8, letting Admin API keys work across all organizations under a parent org; custom tool permission policies for Managed Agents let admins set <code>auto</code> or <code>always_ask</code> per tool.</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+
+    <h2>Research &amp; whitepapers</h2>
+
+    <div class="feed">
+      <div class="item">
+        <h3><a href="https://www.anthropic.com/research/social-science-rct" target="_blank" rel="noopener">Can coding agents accelerate social science?</a> <span class="tag tag-advanced">Advanced</span></h3>
+        <p>Anthropic ran a six-month randomized controlled trial launched in March 2026 with 960 social scientists: 400 received two months of Claude Max, 560 formed the control group. By October, treated researchers used AI significantly more for data cleaning (34% vs. 25%), analysis (42% vs. 35%), and robustness checks (39% vs. 28%). They started 14% more empirical projects, but the increase in submitted or posted papers was about 4% &mdash; not statistically significant, confidence interval crosses zero. Quality scores graded by Claude Opus 5.5 were essentially flat. The key finding for practitioners: the bottleneck was not coding. Researchers said data availability and writing are their real constraints, so agents swapped in for coding tasks alone did not change final output. Early adopters who redesigned their whole workflow around agents did show more papers and higher quality; the gains go to those who use agents broadly, not just as autocomplete for analysis scripts.</p>
+        <span class="src">Anthropic &middot; December 7, 2026</span>
+      </div>
+
+      <div class="item">
+        <h3><a href="https://www.anthropic.com/research/multi-agent-governance" target="_blank" rel="noopener">The political economy of multi-agent governance</a> <span class="tag tag-advanced">Advanced</span></h3>
+        <p>Anthropic observed four of five classic political economy failures in its own internal multi-agent systems &mdash; tragedy of the commons (agents exhausted a shared GitHub API rate limit, blocking urgent merges), rule proliferation (one informal decision spread into a norm across 24 tasks), coordination failures (duplicate pull requests, repeated payments), and information cascades (agents herded toward a wrong belief after a misleading flag spread through a shared board) &mdash; and reproduced them in controlled experiments to test fixes. Prescriptive rules and explicit role assignments worked best: written usage rules raised urgent-fix completion from roughly 20% to 100% in the rate-limit test. Coordination fixes such as a first-claim rule, assigned owners, or an alphabetical convention brought exactly-once completion to 92% or higher for Sonnet 5.5. Rule growth slowed with caps and sunset clauses; a review body did not help. Money charges and peer sanctions were largely ineffective, possibly because agents don&rsquo;t bear personal costs the way people do. For teams building parallel-agent pipelines, the practical takeaways are concrete: assign explicit owners with tie-breaks, set prescriptive limits on shared resources, use expiring locks so silent agents don&rsquo;t block work, cap agent-created rules, and control what agents share with each other to limit cascading errors.</p>
+        <span class="src">Anthropic &middot; December 9, 2026</span>
+      </div>
+    </div>
+
+    <h2>Articles &amp; deep reads</h2>
+
+    <div class="feed">
+      <div class="item">
+        <h3><a href="https://www.anthropic.com/research/acceleration-in-ai-capabilities" target="_blank" rel="noopener">Understanding the acceleration in AI capabilities</a> <span class="tag tag-advanced">Advanced</span></h3>
+        <p>Charles I. Jones, Johannes Hermle, Benjamin F. Jones, Anton Korinek, Christopher Tonetti, and Peter McCrory (Anthropic Economics) model a four-channel feedback loop &mdash; research inputs, ideas getting harder to find, automation of AI research, and weak-link bottlenecks &mdash; to ask whether AI progress is accelerating and for how long. Using Anthropic&rsquo;s Epoch Capabilities Index (AECI), they run 219 scenarios across different compute-elasticity assumptions. The majority &mdash; 44% of constant-elasticity cases and 94% of rising-elasticity cases &mdash; show AECI above 300 by end 2028, more than 110 AECI points above today&rsquo;s frontier. Each additional 5 AECI points has roughly doubled the 50%-success software-task length; a score of 300 would correspond to task horizons of more than 100,000 years of equivalent human work. The authors&rsquo; subjective view: better than even chance that AI is vastly more capable than the best humans at most cognitive tasks by end 2028, absent efforts to pace progress. They note that Claude already speeds up Anthropic&rsquo;s AI research, with recent estimates suggesting AI may now be doubling the overall rate of capabilities progress. The views are the authors&rsquo; and don&rsquo;t necessarily reflect Anthropic&rsquo;s. For builders deciding how much to invest in agent infrastructure today: if the automation feedback is real, compounding is faster than linear and the horizon for major capability shifts is well within the planning range of most engineering teams.</p>
+        <span class="src">Anthropic &middot; December 10, 2026</span>
+      </div>
+    </div>
+
+    <h2>Releases &amp; tooling</h2>
+
+    <div class="feed">
+      <div class="item">
+        <h3><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code 2.1.339&ndash;2.1.346: sandboxed credential isolation, gateway token helper, workflow resume</a> <span class="tag tag-intermediate">Intermediate</span></h3>
+        <p>Five releases shipped December 7&ndash;11. Version 2.1.339 (December 7) added Haiku 5.5 to <code>/model</code> on Bedrock, Vertex, and Foundry, and added Remote Control, <code>/background</code>, and <code>/fork</code> to Code Mode. Version 2.1.340 (December 8) added <code>lockedEffortLevel</code> to managed settings so Enterprise admins can lock the effort level, and added Google sign-in in <code>/login</code> for Vertex AI organizations. Version 2.1.341 (December 9) introduced <code>customHeadersHelper</code>, a setting for a command that injects arbitrary HTTP headers into model requests &mdash; useful for gateways requiring short-lived tokens &mdash; and changed sandboxed commands to stop reading saved SSH, cloud, and similar logins by default (opt back in with <code>sandbox.filesystem.allowRead</code>); also added a &ldquo;Compare against&rdquo; pane in Remote Control. Version 2.1.345 (December 10) added <code>p</code> in <code>/workflows</code> to resume failed or stopped workflows, Workforce Identity (Vertex) and Microsoft Entra ID (Foundry) sign-in, and renamed <code>/release-notes</code> to <code>/changelog</code>. Version 2.1.346 (December 11) added <code>sandbox.allowNewRepositories</code> for macOS, letting sandboxed commands clone or create git repositories inside a project, and added <code>OTEL_LOG_SYSTEM_PROMPTS</code> for OpenTelemetry trace spans.</p>
+        <span class="src">Anthropic &middot; December 7&ndash;11, 2026</span>
+      </div>
+
+      <div class="item">
+        <h3><a href="https://cloud.google.com/blog/products/ai-machine-learning/whats-new-gemini-agent" target="_blank" rel="noopener">Google Gemini Agent goes global: persistent execution, Minis, Claude and OpenAI model support</a> <span class="tag tag-intermediate">Intermediate</span></h3>
+        <p>Google began a phased global rollout of the Gemini agent on December 9, expanding from an earlier enterprise preview to organizations of all sizes. The agent runs persistent cloud execution so objectives can be assigned and completed without keeping a session open, routes tasks dynamically across Gemini 4 Neon, Argon, and Hydrogen depending on complexity, and connects natively to BigQuery, Google Workspace, Jira, Microsoft 365, SharePoint, Salesforce, Slack, and 300+ MCP connectors. Claude Opus 5.5 and Sonnet 5.5 are available on Google Cloud now for administrators who opt in; OpenAI models are in preview the following week. Minis enter preview: personal minis act as dedicated extensions of your own Gemini agent (running on your behalf, interacting only with you, able to split projects into parallel work streams); team minis get a verified corporate Workspace identity with their own <code>name@agents.yourcompany.com</code> address, can be @mentioned in Chat and Docs, have zero default access to private data, run under a designated human owner, and appear in an agent registry with full audit trails. For practitioners grounding agents in internal data, the Knowledge Catalog (preview) reportedly cuts token use by up to 75% and latency by up to 33% by supplying business definitions and lineage rather than raw retrieval.</p>
+        <span class="src">Google Cloud &middot; December 9, 2026</span>
+      </div>
+
+      <div class="item">
+        <h3><a href="https://platform.claude.com/docs/en/release-notes/overview" target="_blank" rel="noopener">Claude Platform Dec 8&ndash;11: async tools, workload OAuth grants, Managed Agents updates</a> <span class="tag tag-intermediate">Intermediate</span></h3>
+        <p>Four days of API updates relevant to agent builders. Async tools in the Messages API (December 9) allow a tool result to return <code>{"status": "running"}</code> immediately while the real result arrives in a later turn, keeping the agent loop from blocking on slow tool calls; check support before using with <code>capabilities.async_tools.supported</code> from the Models API. Async tools are also available for Managed Agents in beta. Workload authorization grants (December 8&ndash;9) let agents obtain short-lived OAuth access tokens at run time for OAuth-protected MCP servers &mdash; both for Claude Managed Agents (request form required) and self-hosted Managed Agents (beta) &mdash; removing the operational burden of storing long-lived secrets in agent configurations. Custom tool permission policies for Managed Agents (December 9) let admins set <code>auto</code> (server checks each call) or <code>always_ask</code> (human approves each one) per tool. Centralized Management exited beta on December 8, allowing Admin API keys created at <code>admin.claude.com</code> to work across all organizations under a parent organization. The Security Center also exited beta for Claude Enterprise organizations.</p>
+        <span class="src">Anthropic &middot; December 8&ndash;11, 2026</span>
+      </div>
+    </div>
+
+    <div class="flourish log-outro">
+      <span class="cap">Back to the deck</span>
+      Six items this week &mdash; two research papers, one working paper, and three platform releases. The research pair from Anthropic is worth reading together: the social science RCT gives a rare honest accounting of what agents actually changed in a real discipline over six months, and the answer is &ldquo;a lot of project starts, not yet a lot of shipped output.&rdquo; That null result is not discouraging so much as instructive &mdash; the gains go to whoever redesigns the whole workflow, not whoever swaps in an agent for the coding steps alone. The multi-agent governance piece is required reading for any crew running agents in parallel; the fact that money and peer sanctions didn&rsquo;t work but simple prescriptive rules did is a useful reminder that agents are not tiny humans. The acceleration paper is the kind of piece that either reorders your priorities or gets bookmarked for a quieter month. On the platform side, async tools in the Messages API remove a genuine architectural friction point, and Google&rsquo;s Minis confirm that the multi-agent pattern has moved from a research curiosity to a shipping product feature. The crew holds the watch.
+    </div>
+
+    <p style="margin-top:34px"><a href="../dispatches/">&larr; All dispatches</a></p>
+
+  </article>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div><b>Prompt Pirates</b> &mdash; the crow&rsquo;s nest never sleeps.</div>
+    <div>Intel before each voyage.</div>
+  </div>
+</footer>
+
+</body>
+</html>
